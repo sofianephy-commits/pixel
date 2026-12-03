@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    font-family: Calibri, sans-serif;
+    font-size: 16px;
+    padding: 30px;
+    color: #000;
+  }
+  .case {
+    margin: 15px 0;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+  }
+  .title {
+    font-weight: bold;
+    color: #0369a1;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  /* Style 1: simple <sup>٣</sup>٥ */
+  .p-sup1 {
+    font-size: 18px;
+  }
+  .p-sup1 sup {
+    font-size: 0.7em;
+    vertical-align: super;
+  }
+
+  /* Style 2: inline-flex with fine-tuned positioning */
+  .ar-pow {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: flex-start;
+    vertical-align: baseline;
+    direction: rtl;
+    line-height: 1;
+    margin: 0 2px;
+  }
+  .ar-pow sup {
+    font-size: 0.65em;
+    font-weight: bold;
+    line-height: 1;
+    margin-left: 1px;
+    margin-top: -0.35em;
+  }
+  .ar-pow .base {
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+  <div class="case">
+    <div class="title">Current (Wrong: English superscript on left)</div>
+    <p>٢/ تُكتب القوة ٥³ بالصيغة القياسية على صورة ضرب العامل في نفسه كالتالي :</p>
+    <p>ب) الصيغة القياسية للقوة ٣⁴ تعني تكرار ضرب العدد ٣ في نفسه ٤ مرات :</p>
+    <p>أ) يُكتب بالصيغة الأسية : ٧⁴</p>
+    <p>قيمة العبارة : ٢ ن² + ١ عندما ن = ٣</p>
+    <p>القوة ٢⁴ تساوي ١٦</p>
+  </div>
+
+  <div class="case">
+    <div class="title">Option A: Simple standard HTML &lt;sup&gt;٣&lt;/sup&gt;٥</div>
+    <p class="p-sup1">٢/ تُكتب القوة <sup>٣</sup>٥ بالصيغة القياسية على صورة ضرب العامل في نفسه كالتالي :</p>
+    <p class="p-sup1">ب) الصيغة القياسية للقوة <sup>٤</sup>٣ تعني تكرار ضرب العدد ٣ في نفسه ٤ مرات :</p>
+    <p class="p-sup1">أ) يُكتب بالصيغة الأسية : <sup>٤</sup>٧</p>
+    <p class="p-sup1">قيمة العبارة : ٢ <sup>٢</sup>ن + ١ عندما ن = ٣</p>
+    <p class="p-sup1">القوة <sup>٤</sup>٢ تساوي ١٦</p>
+  </div>
+
+  <div class="case">
+    <div class="title">Option B: Styled inline-flex .ar-pow</div>
+    <p>٢/ تُكتب القوة <span class="ar-pow"><sup>٣</sup><span class="base">٥</span></span> بالصيغة القياسية على صورة ضرب العامل في نفسه كالتالي :</p>
+    <p>ب) الصيغة القياسية للقوة <span class="ar-pow"><sup>٤</sup><span class="base">٣</span></span> تعني تكرار ضرب العدد ٣ في نفسه ٤ مرات :</p>
+    <p>أ) يُكتب بالصيغة الأسية : <span class="ar-pow"><sup>٤</sup><span class="base">٧</span></span></p>
+    <p>قيمة العبارة : ٢ <span class="ar-pow"><sup>٢</sup><span class="base">ن</span></span> + ١ عندما ن = ٣</p>
+    <p>القوة <span class="ar-pow"><sup>٤</sup><span class="base">٢</span></span> تساوي ١٦</p>
+  </div>
+
+  <div class="case">
+    <div class="title">Option C: Custom inline span with position relative / absolute or negative margin</div>
+    <p>٢/ تُكتب القوة <span style="display:inline-block; position:relative; padding-right:0.6em; line-height:normal;"><sup style="position:absolute; right:0; top:-0.4em; font-size:0.65em; font-weight:bold;">٣</sup>٥</span> بالصيغة القياسية على صورة ضرب العامل في نفسه كالتالي :</p>
+    <p>ب) الصيغة القياسية للقوة <span style="display:inline-block; position:relative; padding-right:0.6em; line-height:normal;"><sup style="position:absolute; right:0; top:-0.4em; font-size:0.65em; font-weight:bold;">٤</sup>٣</span> تعني تكرار ضرب العدد ٣ في نفسه ٤ مرات :</p>
+  </div>
+</body>
+</html>

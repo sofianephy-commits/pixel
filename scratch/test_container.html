@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Calibri, sans-serif;
+}
+.page-container {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10mm;
+  background: white;
+}
+.page-break {
+  page-break-before: always;
+  break-before: page;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td {
+  border: 1.5px solid black;
+  padding: 10px;
+  text-align: center;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+<div class="page-container">
+  <table><tr><td>الصفحة 1 - داخل إطار 10مم</td></tr></table>
+</div>
+<div class="page-container page-break">
+  <table><tr><td>الصفحة 2 - داخل إطار 10مم</td></tr></table>
+</div>
+</body>
+</html>
