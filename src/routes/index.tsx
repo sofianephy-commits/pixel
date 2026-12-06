@@ -851,6 +851,15 @@ const subjectsData = [
         badgeLabel: "2",
       },
       {
+        id: "math-g9-m3",
+        title: "اختبار الفترة 2",
+        grade: "الصف الثالث المتوسط - الفترة الثانية",
+        date: "٢٠٢٦/١٢/٠٦",
+        path: "/math-g9-m3",
+        badgeColor: "red",
+        badgeLabel: "3",
+      },
+      {
         id: "math-g9-ch3",
         title: "اختبار الفترة الأولى - الفصل الثالث: الدوال الخطية",
         grade: "الصف الثالث المتوسط - الفترة الأولى",
