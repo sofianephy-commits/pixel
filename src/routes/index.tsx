@@ -540,6 +540,15 @@ const subjectsData = [
         path: "/loghati-g8-m2",
         badgeColor: "red",
         badgeLabel: "1",
+      },
+      {
+        id: "loghati-g8-m3",
+        title: "اختبار الفترة 2",
+        grade: "الصف الثاني المتوسط - الفترة الثانية",
+        date: "٢٠٢٦/١٢/٠٦",
+        path: "/loghati-g8-m3",
+        badgeColor: "red",
+        badgeLabel: "2",
       }
     ]
   },

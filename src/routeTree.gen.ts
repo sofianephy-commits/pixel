@@ -36,6 +36,7 @@ import { Route as LoghatiG7M1RouteImport } from './routes/loghati-g7-m1'
 import { Route as LoghatiG7M2RouteImport } from './routes/loghati-g7-m2'
 import { Route as LoghatiG8M1RouteImport } from './routes/loghati-g8-m1'
 import { Route as LoghatiG8M2RouteImport } from './routes/loghati-g8-m2'
+import { Route as LoghatiG8M3RouteImport } from './routes/loghati-g8-m3'
 import { Route as LoghatiG9DiagnosticRouteImport } from './routes/loghati-g9-diagnostic'
 import { Route as LoghatiG9M1RouteImport } from './routes/loghati-g9-m1'
 import { Route as LoghatiG9M2RouteImport } from './routes/loghati-g9-m2'
@@ -234,6 +235,11 @@ const LoghatiG8M1Route = LoghatiG8M1RouteImport.update({
 const LoghatiG8M2Route = LoghatiG8M2RouteImport.update({
   id: '/loghati-g8-m2',
   path: '/loghati-g8-m2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoghatiG8M3Route = LoghatiG8M3RouteImport.update({
+  id: '/loghati-g8-m3',
+  path: '/loghati-g8-m3',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoghatiG9DiagnosticRoute = LoghatiG9DiagnosticRouteImport.update({
@@ -585,6 +591,7 @@ export interface FileRoutesByFullPath {
   '/loghati-g7-m2': typeof LoghatiG7M2Route
   '/loghati-g8-m1': typeof LoghatiG8M1Route
   '/loghati-g8-m2': typeof LoghatiG8M2Route
+  '/loghati-g8-m3': typeof LoghatiG8M3Route
   '/loghati-g9-diagnostic': typeof LoghatiG9DiagnosticRoute
   '/loghati-g9-m1': typeof LoghatiG9M1Route
   '/loghati-g9-m2': typeof LoghatiG9M2Route
@@ -678,6 +685,7 @@ export interface FileRoutesByTo {
   '/loghati-g7-m2': typeof LoghatiG7M2Route
   '/loghati-g8-m1': typeof LoghatiG8M1Route
   '/loghati-g8-m2': typeof LoghatiG8M2Route
+  '/loghati-g8-m3': typeof LoghatiG8M3Route
   '/loghati-g9-diagnostic': typeof LoghatiG9DiagnosticRoute
   '/loghati-g9-m1': typeof LoghatiG9M1Route
   '/loghati-g9-m2': typeof LoghatiG9M2Route
@@ -772,6 +780,7 @@ export interface FileRoutesById {
   '/loghati-g7-m2': typeof LoghatiG7M2Route
   '/loghati-g8-m1': typeof LoghatiG8M1Route
   '/loghati-g8-m2': typeof LoghatiG8M2Route
+  '/loghati-g8-m3': typeof LoghatiG8M3Route
   '/loghati-g9-diagnostic': typeof LoghatiG9DiagnosticRoute
   '/loghati-g9-m1': typeof LoghatiG9M1Route
   '/loghati-g9-m2': typeof LoghatiG9M2Route
@@ -867,6 +876,7 @@ export interface FileRouteTypes {
     | '/loghati-g7-m2'
     | '/loghati-g8-m1'
     | '/loghati-g8-m2'
+    | '/loghati-g8-m3'
     | '/loghati-g9-diagnostic'
     | '/loghati-g9-m1'
     | '/loghati-g9-m2'
@@ -960,6 +970,7 @@ export interface FileRouteTypes {
     | '/loghati-g7-m2'
     | '/loghati-g8-m1'
     | '/loghati-g8-m2'
+    | '/loghati-g8-m3'
     | '/loghati-g9-diagnostic'
     | '/loghati-g9-m1'
     | '/loghati-g9-m2'
@@ -1053,6 +1064,7 @@ export interface FileRouteTypes {
     | '/loghati-g7-m2'
     | '/loghati-g8-m1'
     | '/loghati-g8-m2'
+    | '/loghati-g8-m3'
     | '/loghati-g9-diagnostic'
     | '/loghati-g9-m1'
     | '/loghati-g9-m2'
@@ -1147,6 +1159,7 @@ export interface RootRouteChildren {
   LoghatiG7M2Route: typeof LoghatiG7M2Route
   LoghatiG8M1Route: typeof LoghatiG8M1Route
   LoghatiG8M2Route: typeof LoghatiG8M2Route
+  LoghatiG8M3Route: typeof LoghatiG8M3Route
   LoghatiG9DiagnosticRoute: typeof LoghatiG9DiagnosticRoute
   LoghatiG9M1Route: typeof LoghatiG9M1Route
   LoghatiG9M2Route: typeof LoghatiG9M2Route
@@ -1402,6 +1415,13 @@ declare module '@tanstack/react-router' {
       path: '/loghati-g8-m2'
       fullPath: '/loghati-g8-m2'
       preLoaderRoute: typeof LoghatiG8M2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loghati-g8-m3': {
+      id: '/loghati-g8-m3'
+      path: '/loghati-g8-m3'
+      fullPath: '/loghati-g8-m3'
+      preLoaderRoute: typeof LoghatiG8M3RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/loghati-g9-diagnostic': {
@@ -1883,6 +1903,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoghatiG7M2Route: LoghatiG7M2Route,
   LoghatiG8M1Route: LoghatiG8M1Route,
   LoghatiG8M2Route: LoghatiG8M2Route,
+  LoghatiG8M3Route: LoghatiG8M3Route,
   LoghatiG9DiagnosticRoute: LoghatiG9DiagnosticRoute,
   LoghatiG9M1Route: LoghatiG9M1Route,
   LoghatiG9M2Route: LoghatiG9M2Route,
