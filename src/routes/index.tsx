@@ -662,6 +662,15 @@ const subjectsData = [
         badgeLabel: "2",
       },
       {
+        id: "math-g7-m3",
+        title: "اختبار الفترة 2",
+        grade: "الصف الأول المتوسط - الفترة الثانية",
+        date: "٢٠٢٦/١٢/٠٦",
+        path: "/math-g7-m3",
+        badgeColor: "red",
+        badgeLabel: "3",
+      },
+      {
         id: "math-g7-diagnostic",
         title: "اختبار تشخيصي",
         grade: "الصف الأول المتوسط - الرياضيات",
