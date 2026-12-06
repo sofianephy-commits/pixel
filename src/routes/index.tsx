@@ -293,6 +293,15 @@ const subjectsData = [
         badgeColor: "red",
         badgeLabel: "1",
       },
+      {
+        id: "science-g8-m3",
+        title: "اختبار الفترة 2",
+        grade: "الصف الثاني المتوسط - الفترة الثانية",
+        date: "٢٠٢٦/١٢/٠٦",
+        path: "/science-g8-m3",
+        badgeColor: "red",
+        badgeLabel: "2",
+      },
     ],
   },
   {

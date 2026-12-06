@@ -86,6 +86,7 @@ import { Route as ScienceG7M1RouteImport } from './routes/science-g7-m1'
 import { Route as ScienceG7M2RouteImport } from './routes/science-g7-m2'
 import { Route as ScienceG8M1RouteImport } from './routes/science-g8-m1'
 import { Route as ScienceG8M2RouteImport } from './routes/science-g8-m2'
+import { Route as ScienceG8M3RouteImport } from './routes/science-g8-m3'
 import { Route as ScienceG9DiagnosticRouteImport } from './routes/science-g9-diagnostic'
 import { Route as ScienceG9Diagnostic2RouteImport } from './routes/science-g9-diagnostic-2'
 import { Route as ScienceG9M1RouteImport } from './routes/science-g9-m1'
@@ -483,6 +484,11 @@ const ScienceG8M2Route = ScienceG8M2RouteImport.update({
   path: '/science-g8-m2',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScienceG8M3Route = ScienceG8M3RouteImport.update({
+  id: '/science-g8-m3',
+  path: '/science-g8-m3',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScienceG9DiagnosticRoute = ScienceG9DiagnosticRouteImport.update({
   id: '/science-g9-diagnostic',
   path: '/science-g9-diagnostic',
@@ -617,6 +623,7 @@ export interface FileRoutesByFullPath {
   '/science-g7-m2': typeof ScienceG7M2Route
   '/science-g8-m1': typeof ScienceG8M1Route
   '/science-g8-m2': typeof ScienceG8M2Route
+  '/science-g8-m3': typeof ScienceG8M3Route
   '/science-g9-diagnostic': typeof ScienceG9DiagnosticRoute
   '/science-g9-diagnostic-2': typeof ScienceG9Diagnostic2Route
   '/science-g9-m1': typeof ScienceG9M1Route
@@ -707,6 +714,7 @@ export interface FileRoutesByTo {
   '/science-g7-m2': typeof ScienceG7M2Route
   '/science-g8-m1': typeof ScienceG8M1Route
   '/science-g8-m2': typeof ScienceG8M2Route
+  '/science-g8-m3': typeof ScienceG8M3Route
   '/science-g9-diagnostic': typeof ScienceG9DiagnosticRoute
   '/science-g9-diagnostic-2': typeof ScienceG9Diagnostic2Route
   '/science-g9-m1': typeof ScienceG9M1Route
@@ -798,6 +806,7 @@ export interface FileRoutesById {
   '/science-g7-m2': typeof ScienceG7M2Route
   '/science-g8-m1': typeof ScienceG8M1Route
   '/science-g8-m2': typeof ScienceG8M2Route
+  '/science-g8-m3': typeof ScienceG8M3Route
   '/science-g9-diagnostic': typeof ScienceG9DiagnosticRoute
   '/science-g9-diagnostic-2': typeof ScienceG9Diagnostic2Route
   '/science-g9-m1': typeof ScienceG9M1Route
@@ -890,6 +899,7 @@ export interface FileRouteTypes {
     | '/science-g7-m2'
     | '/science-g8-m1'
     | '/science-g8-m2'
+    | '/science-g8-m3'
     | '/science-g9-diagnostic'
     | '/science-g9-diagnostic-2'
     | '/science-g9-m1'
@@ -980,6 +990,7 @@ export interface FileRouteTypes {
     | '/science-g7-m2'
     | '/science-g8-m1'
     | '/science-g8-m2'
+    | '/science-g8-m3'
     | '/science-g9-diagnostic'
     | '/science-g9-diagnostic-2'
     | '/science-g9-m1'
@@ -1070,6 +1081,7 @@ export interface FileRouteTypes {
     | '/science-g7-m2'
     | '/science-g8-m1'
     | '/science-g8-m2'
+    | '/science-g8-m3'
     | '/science-g9-diagnostic'
     | '/science-g9-diagnostic-2'
     | '/science-g9-m1'
@@ -1161,6 +1173,7 @@ export interface RootRouteChildren {
   ScienceG7M2Route: typeof ScienceG7M2Route
   ScienceG8M1Route: typeof ScienceG8M1Route
   ScienceG8M2Route: typeof ScienceG8M2Route
+  ScienceG8M3Route: typeof ScienceG8M3Route
   ScienceG9DiagnosticRoute: typeof ScienceG9DiagnosticRoute
   ScienceG9Diagnostic2Route: typeof ScienceG9Diagnostic2Route
   ScienceG9M1Route: typeof ScienceG9M1Route
@@ -1715,6 +1728,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ScienceG8M2RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/science-g8-m3': {
+      id: '/science-g8-m3'
+      path: '/science-g8-m3'
+      fullPath: '/science-g8-m3'
+      preLoaderRoute: typeof ScienceG8M3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/science-g9-diagnostic': {
       id: '/science-g9-diagnostic'
       path: '/science-g9-diagnostic'
@@ -1873,6 +1893,7 @@ const rootRouteChildren: RootRouteChildren = {
   ScienceG7M2Route: ScienceG7M2Route,
   ScienceG8M1Route: ScienceG8M1Route,
   ScienceG8M2Route: ScienceG8M2Route,
+  ScienceG8M3Route: ScienceG8M3Route,
   ScienceG9DiagnosticRoute: ScienceG9DiagnosticRoute,
   ScienceG9Diagnostic2Route: ScienceG9Diagnostic2Route,
   ScienceG9M1Route: ScienceG9M1Route,
