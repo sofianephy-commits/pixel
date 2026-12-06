@@ -16,6 +16,7 @@ import { Route as EnglishG5M2RouteImport } from './routes/english-g5-m2'
 import { Route as EnglishG5M3RouteImport } from './routes/english-g5-m3'
 import { Route as EnglishG5M4RouteImport } from './routes/english-g5-m4'
 import { Route as EnglishG7M1RouteImport } from './routes/english-g7-m1'
+import { Route as EnglishG7M2RouteImport } from './routes/english-g7-m2'
 import { Route as EnglishG7ModelsRouteImport } from './routes/english-g7-models'
 import { Route as EnglishG8M1RouteImport } from './routes/english-g8-m1'
 import { Route as EnglishG9DiagnosticRouteImport } from './routes/english-g9-diagnostic'
@@ -128,6 +129,11 @@ const EnglishG5M4Route = EnglishG5M4RouteImport.update({
 const EnglishG7M1Route = EnglishG7M1RouteImport.update({
   id: '/english-g7-m1',
   path: '/english-g7-m1',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnglishG7M2Route = EnglishG7M2RouteImport.update({
+  id: '/english-g7-m2',
+  path: '/english-g7-m2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnglishG7ModelsRoute = EnglishG7ModelsRouteImport.update({
@@ -529,6 +535,7 @@ export interface FileRoutesByFullPath {
   '/english-g5-m3': typeof EnglishG5M3Route
   '/english-g5-m4': typeof EnglishG5M4Route
   '/english-g7-m1': typeof EnglishG7M1Route
+  '/english-g7-m2': typeof EnglishG7M2Route
   '/english-g7-models': typeof EnglishG7ModelsRoute
   '/english-g8-m1': typeof EnglishG8M1Route
   '/english-g9-diagnostic': typeof EnglishG9DiagnosticRoute
@@ -616,6 +623,7 @@ export interface FileRoutesByTo {
   '/english-g5-m3': typeof EnglishG5M3Route
   '/english-g5-m4': typeof EnglishG5M4Route
   '/english-g7-m1': typeof EnglishG7M1Route
+  '/english-g7-m2': typeof EnglishG7M2Route
   '/english-g7-models': typeof EnglishG7ModelsRoute
   '/english-g8-m1': typeof EnglishG8M1Route
   '/english-g9-diagnostic': typeof EnglishG9DiagnosticRoute
@@ -704,6 +712,7 @@ export interface FileRoutesById {
   '/english-g5-m3': typeof EnglishG5M3Route
   '/english-g5-m4': typeof EnglishG5M4Route
   '/english-g7-m1': typeof EnglishG7M1Route
+  '/english-g7-m2': typeof EnglishG7M2Route
   '/english-g7-models': typeof EnglishG7ModelsRoute
   '/english-g8-m1': typeof EnglishG8M1Route
   '/english-g9-diagnostic': typeof EnglishG9DiagnosticRoute
@@ -793,6 +802,7 @@ export interface FileRouteTypes {
     | '/english-g5-m3'
     | '/english-g5-m4'
     | '/english-g7-m1'
+    | '/english-g7-m2'
     | '/english-g7-models'
     | '/english-g8-m1'
     | '/english-g9-diagnostic'
@@ -880,6 +890,7 @@ export interface FileRouteTypes {
     | '/english-g5-m3'
     | '/english-g5-m4'
     | '/english-g7-m1'
+    | '/english-g7-m2'
     | '/english-g7-models'
     | '/english-g8-m1'
     | '/english-g9-diagnostic'
@@ -967,6 +978,7 @@ export interface FileRouteTypes {
     | '/english-g5-m3'
     | '/english-g5-m4'
     | '/english-g7-m1'
+    | '/english-g7-m2'
     | '/english-g7-models'
     | '/english-g8-m1'
     | '/english-g9-diagnostic'
@@ -1055,6 +1067,7 @@ export interface RootRouteChildren {
   EnglishG5M3Route: typeof EnglishG5M3Route
   EnglishG5M4Route: typeof EnglishG5M4Route
   EnglishG7M1Route: typeof EnglishG7M1Route
+  EnglishG7M2Route: typeof EnglishG7M2Route
   EnglishG7ModelsRoute: typeof EnglishG7ModelsRoute
   EnglishG8M1Route: typeof EnglishG8M1Route
   EnglishG9DiagnosticRoute: typeof EnglishG9DiagnosticRoute
@@ -1184,6 +1197,13 @@ declare module '@tanstack/react-router' {
       path: '/english-g7-m1'
       fullPath: '/english-g7-m1'
       preLoaderRoute: typeof EnglishG7M1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/english-g7-m2': {
+      id: '/english-g7-m2'
+      path: '/english-g7-m2'
+      fullPath: '/english-g7-m2'
+      preLoaderRoute: typeof EnglishG7M2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/english-g7-models': {
@@ -1743,6 +1763,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnglishG5M3Route: EnglishG5M3Route,
   EnglishG5M4Route: EnglishG5M4Route,
   EnglishG7M1Route: EnglishG7M1Route,
+  EnglishG7M2Route: EnglishG7M2Route,
   EnglishG7ModelsRoute: EnglishG7ModelsRoute,
   EnglishG8M1Route: EnglishG8M1Route,
   EnglishG9DiagnosticRoute: EnglishG9DiagnosticRoute,

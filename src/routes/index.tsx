@@ -86,6 +86,15 @@ const subjectsData = [
         path: "/english-g7-models",
         badgeColor: "green",
         badgeLabel: "1",
+      },
+      {
+        id: "english-g7-m2",
+        title: "اختبار الفترة 2",
+        grade: "الصف الأول المتوسط - الفترة الثانية",
+        date: "٢٠٢٦/١٢/٠٦",
+        path: "/english-g7-m2",
+        badgeColor: "red",
+        badgeLabel: "2",
       }
     ]
   },
