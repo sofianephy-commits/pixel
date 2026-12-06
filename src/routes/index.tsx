@@ -806,6 +806,15 @@ const subjectsData = [
         badgeLabel: "1",
       },
       {
+        id: "math-g4-m3",
+        title: "اختبار الفترة 2",
+        grade: "الصف الرابع الابتدائي - الفترة الثانية",
+        date: "٢٠٢٦/١٢/٠٦",
+        path: "/math-g4-m3",
+        badgeColor: "red",
+        badgeLabel: "2",
+      },
+      {
         id: "math-g4-m1",
         title: "نموذج 1",
         grade: "الصف الرابع الابتدائي - الفترة الأولى",

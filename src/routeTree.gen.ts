@@ -43,6 +43,7 @@ import { Route as LoghatiG9U1RouteImport } from './routes/loghati-g9-u1'
 import { Route as MathG4RouteImport } from './routes/math-g4'
 import { Route as MathG4DiagnosticRouteImport } from './routes/math-g4-diagnostic'
 import { Route as MathG4M2RouteImport } from './routes/math-g4-m2'
+import { Route as MathG4M3RouteImport } from './routes/math-g4-m3'
 import { Route as MathG4MidtermRouteImport } from './routes/math-g4-midterm'
 import { Route as MathG4P2RouteImport } from './routes/math-g4-p2'
 import { Route as MathG5Ch4RouteImport } from './routes/math-g5-ch4'
@@ -267,6 +268,11 @@ const MathG4DiagnosticRoute = MathG4DiagnosticRouteImport.update({
 const MathG4M2Route = MathG4M2RouteImport.update({
   id: '/math-g4-m2',
   path: '/math-g4-m2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MathG4M3Route = MathG4M3RouteImport.update({
+  id: '/math-g4-m3',
+  path: '/math-g4-m3',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MathG4MidtermRoute = MathG4MidtermRouteImport.update({
@@ -580,6 +586,7 @@ export interface FileRoutesByFullPath {
   '/math-g4': typeof MathG4Route
   '/math-g4-diagnostic': typeof MathG4DiagnosticRoute
   '/math-g4-m2': typeof MathG4M2Route
+  '/math-g4-m3': typeof MathG4M3Route
   '/math-g4-midterm': typeof MathG4MidtermRoute
   '/math-g4-p2': typeof MathG4P2Route
   '/math-g5-ch4': typeof MathG5Ch4Route
@@ -671,6 +678,7 @@ export interface FileRoutesByTo {
   '/math-g4': typeof MathG4Route
   '/math-g4-diagnostic': typeof MathG4DiagnosticRoute
   '/math-g4-m2': typeof MathG4M2Route
+  '/math-g4-m3': typeof MathG4M3Route
   '/math-g4-midterm': typeof MathG4MidtermRoute
   '/math-g4-p2': typeof MathG4P2Route
   '/math-g5-ch4': typeof MathG5Ch4Route
@@ -763,6 +771,7 @@ export interface FileRoutesById {
   '/math-g4': typeof MathG4Route
   '/math-g4-diagnostic': typeof MathG4DiagnosticRoute
   '/math-g4-m2': typeof MathG4M2Route
+  '/math-g4-m3': typeof MathG4M3Route
   '/math-g4-midterm': typeof MathG4MidtermRoute
   '/math-g4-p2': typeof MathG4P2Route
   '/math-g5-ch4': typeof MathG5Ch4Route
@@ -856,6 +865,7 @@ export interface FileRouteTypes {
     | '/math-g4'
     | '/math-g4-diagnostic'
     | '/math-g4-m2'
+    | '/math-g4-m3'
     | '/math-g4-midterm'
     | '/math-g4-p2'
     | '/math-g5-ch4'
@@ -947,6 +957,7 @@ export interface FileRouteTypes {
     | '/math-g4'
     | '/math-g4-diagnostic'
     | '/math-g4-m2'
+    | '/math-g4-m3'
     | '/math-g4-midterm'
     | '/math-g4-p2'
     | '/math-g5-ch4'
@@ -1038,6 +1049,7 @@ export interface FileRouteTypes {
     | '/math-g4'
     | '/math-g4-diagnostic'
     | '/math-g4-m2'
+    | '/math-g4-m3'
     | '/math-g4-midterm'
     | '/math-g4-p2'
     | '/math-g5-ch4'
@@ -1130,6 +1142,7 @@ export interface RootRouteChildren {
   MathG4Route: typeof MathG4Route
   MathG4DiagnosticRoute: typeof MathG4DiagnosticRoute
   MathG4M2Route: typeof MathG4M2Route
+  MathG4M3Route: typeof MathG4M3Route
   MathG4MidtermRoute: typeof MathG4MidtermRoute
   MathG4P2Route: typeof MathG4P2Route
   MathG5Ch4Route: typeof MathG5Ch4Route
@@ -1425,6 +1438,13 @@ declare module '@tanstack/react-router' {
       path: '/math-g4-m2'
       fullPath: '/math-g4-m2'
       preLoaderRoute: typeof MathG4M2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/math-g4-m3': {
+      id: '/math-g4-m3'
+      path: '/math-g4-m3'
+      fullPath: '/math-g4-m3'
+      preLoaderRoute: typeof MathG4M3RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/math-g4-midterm': {
@@ -1850,6 +1870,7 @@ const rootRouteChildren: RootRouteChildren = {
   MathG4Route: MathG4Route,
   MathG4DiagnosticRoute: MathG4DiagnosticRoute,
   MathG4M2Route: MathG4M2Route,
+  MathG4M3Route: MathG4M3Route,
   MathG4MidtermRoute: MathG4MidtermRoute,
   MathG4P2Route: MathG4P2Route,
   MathG5Ch4Route: MathG5Ch4Route,
