@@ -174,6 +174,15 @@ const subjectsData = [
         path: "/science-g5-diagnostic",
       },
       {
+        id: "science-g4-m3",
+        title: "اختبار الفترة 2",
+        grade: "الصف الرابع الابتدائي - الفترة الثانية",
+        date: "٢٠٢٦/١٢/٠٦",
+        path: "/science-g4-m3",
+        badgeColor: "red",
+        badgeLabel: "1",
+      },
+      {
         id: "science-g5-m1",
         title: "اختبار الفترة الأولى",
         grade: "الصف الخامس الابتدائي - الفترة الأولى",
