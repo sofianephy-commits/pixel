@@ -11,7 +11,7 @@ export const Route = createFileRoute("/math-g8-m3")({
       {
         name: "description",
         content:
-          "اختبار مادة الرياضيات للصف الثاني المتوسط - الفترة الثانية - الفصل الدراسي الأول 1448 هـ - النسبة المئوية والتغير المئوي، معدل التغير، المضلعات وعلاقات الزوايا، والانعكاس في المستوى الإحداثي مع الحلول النموذجية",
+          "اختبار مادة الرياضيات للصف الثاني المتوسط - الفترة الثانية - الفصل الدراسي الأول 1448 هـ - النسبة المئوية والتغير المئوي، معدل التغير، المضلعات المتشابهة والتمدد، حل التناسب مع الحلول النموذجية",
       },
     ],
   }),
@@ -42,15 +42,6 @@ const F = ({ num, den }: { num: React.ReactNode; den: React.ReactNode }) => (
   </span>
 );
 
-// Keeps coordinates such as (٣ ، −٥) in the correct visual order inside RTL text
-const Pt = ({ children }: { children: React.ReactNode }) => (
-  <span style={{ whiteSpace: "nowrap" }}>
-    {"\u202D"}
-    {children}
-    {"\u202C"}
-  </span>
-);
-
 const LETTERS = ["أ", "ب", "جـ", "د"];
 
 /* =========================================================================
@@ -60,89 +51,135 @@ const LETTERS = ["أ", "ب", "جـ", "د"];
 interface MCQ {
   id: number;
   stem: React.ReactNode;
-  options: string[];
+  options: React.ReactNode[];
   correct: number;
   explain: React.ReactNode;
 }
 
-// Q1: 8 MCQs x 1 mark = 8 marks
+// Q1: 10 MCQs x 1 mark = 10 marks (same questions and order as the Salis source exam, numbers 1-10)
 const mcqs: MCQ[] = [
   {
     id: 1,
-    stem: "١- ٥٠ ٪ من العدد ١٨٠ تساوي :",
-    options: ["٤٥", "٩٠", "٦٠", "١٣٠"],
-    correct: 1,
+    stem: "١- احسب ذهنياً ٥٠ ٪ من ١٢٠ :",
+    options: ["٧٠", "٥٠", "٦٠", "٨٠"],
+    correct: 2,
     explain: (
       <span>
-        ٥٠ ٪ = <F num="١" den="٢" /> ← <F num="١" den="٢" /> × ١٨٠ = ٩٠.
+        ٥٠ ٪ = <F num="١" den="٢" /> ← <F num="١" den="٢" /> × ١٢٠ = ٦٠.
       </span>
     ),
   },
   {
     id: 2,
-    stem: "٢- شارك ٢٥ ٪ من طلاب مدرسة عددهم ٢٤٠ طالباً في نشاط ثقافي، فعدد المشاركين :",
-    options: ["٦٠", "٤٠", "٩٠", "١٢٠"],
+    stem: "٢- تسمى المضلعات التي لها الشكل نفسه :",
+    options: ["مضلعات متشابهة", "مضلعات متعامدة", "مضلعات متقاطعة", "مضلعات متطابقة"],
     correct: 0,
-    explain: (
-      <span>
-        ٢٥ ٪ = <F num="١" den="٤" /> ← <F num="١" den="٤" /> × ٢٤٠ = ٦٠ طالباً.
-      </span>
-    ),
+    explain: <span>المضلعات المتشابهة : لها الشكل نفسه وأطوالها المتناظرة متناسبة.</span>,
   },
   {
     id: 3,
-    stem: "٣- ثمن دراجة ٣٠٠ ريال، فما ثمنها بعد خصم ١٠ ٪ ؟",
-    options: ["٢٩٠ ريالاً", "٢٣٠ ريالاً", "٣٠ ريالاً", "٢٧٠ ريالاً"],
-    correct: 3,
-    explain: <span>مقدار الخصم = ٠٫١٠ × ٣٠٠ = ٣٠ ← الثمن بعد الخصم = ٣٠٠ − ٣٠ = ٢٧٠ ريالاً.</span>,
+    stem: (
+      <div style={{ display: "flex", alignItems: "center", gap: "1.2em" }}>
+        <span style={{ flex: 1 }}>٣- يبين الجدول المقابل طول ثامر عندما كان عمره ٨ سنوات و ١١ سنة، معدل التغير في طوله خلال هذين العمرين يساوي :</span>
+        <table style={{ borderCollapse: "collapse", textAlign: "center", fontWeight: "bold", background: "#fff", flexShrink: 0 }}>
+          <tbody>
+            <tr>
+              <td style={{ border: "1.2px solid #000", padding: "0.1em 0.7em", background: "#e2e8f0" }}>الطول ( سم )</td>
+              <td style={{ border: "1.2px solid #000", padding: "0.1em 0.8em" }}>١٣٠</td>
+              <td style={{ border: "1.2px solid #000", padding: "0.1em 0.8em" }}>١٤٥</td>
+            </tr>
+            <tr>
+              <td style={{ border: "1.2px solid #000", padding: "0.1em 0.7em", background: "#e2e8f0" }}>العمر ( سنة )</td>
+              <td style={{ border: "1.2px solid #000", padding: "0.1em 0.8em" }}>٨</td>
+              <td style={{ border: "1.2px solid #000", padding: "0.1em 0.8em" }}>١١</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    ),
+    options: ["١٥ سم", "٣ سم", "٥ سم", "١٠ سم"],
+    correct: 2,
+    explain: (
+      <span>
+        معدل التغير = <F num="التغير في الطول" den="التغير في العمر" /> = <F num="١٤٥ − ١٣٠" den="١١ − ٨" /> ={" "}
+        <F num="١٥" den="٣" /> = ٥ سم لكل سنة.
+      </span>
+    ),
   },
   {
     id: 4,
-    stem: "٤- ارتفع سعر سلعة من ٤٠ ريالاً إلى ٥٠ ريالاً، فالتغير المئوي :",
-    options: ["٢٠ ٪ زيادة", "٢٥ ٪ زيادة", "٢٥ ٪ نقصان", "١٠ ٪ زيادة"],
+    stem: "٤- تسمى الصورة الناتجة عن تكبير شكل معطى أو تصغيره :",
+    options: ["تكبير", "تمدداً", "مركز التمدد", "تصغير"],
     correct: 1,
-    explain: (
-      <span>
-        مقدار التغير = ٥٠ − ٤٠ = ١٠ ← التغير المئوي = <F num="١٠" den="٤٠" /> = ٠٫٢٥ = ٢٥ ٪ (زيادة).
-      </span>
-    ),
+    explain: <span>الصورة الناتجة عن تكبير شكل أو تصغيره تسمى تمدداً (صورة التمدد).</span>,
   },
   {
     id: 5,
-    stem: "٥- مجموع قياسات الزوايا الداخلية لمضلع سداسي يساوي :",
-    options: ["٥٤٠°", "٦٠٠°", "٧٢٠°", "٣٦٠°"],
-    correct: 2,
-    explain: <span>المجموع = (ن − ٢) × ١٨٠° = (٦ − ٢) × ١٨٠° = ٤ × ١٨٠° = ٧٢٠°.</span>,
+    stem: "٥- قدّر ٢٤ ٪ من ٤٤ :",
+    options: ["١١", "١٤", "١٠", "١٢"],
+    correct: 0,
+    explain: (
+      <span>
+        ٢٤ ٪ ≈ ٢٥ ٪ = <F num="١" den="٤" /> ← <F num="١" den="٤" /> × ٤٤ = ١١.
+      </span>
+    ),
   },
   {
     id: 6,
-    stem: "٦- قياس الزاوية الداخلية الواحدة في مضلع خماسي منتظم يساوي :",
-    options: ["٩٠°", "١٢٠°", "١٠٨°", "١٣٥°"],
-    correct: 2,
-    explain: (
-      <span>
-        مجموع الزوايا = (٥ − ٢) × ١٨٠° = ٥٤٠° ← الزاوية الواحدة = <F num="٥٤٠°" den="٥" /> = ١٠٨°.
-      </span>
-    ),
+    stem: "٦- ثمن بيع غسالة قيمتها ٧٠٠ ريال والربح ٣٠ ٪ يساوي :",
+    options: ["١٢٠٠ ريال", "٩١٠ ريال", "٨٠٠ ريال", "٦٣٠ ريال"],
+    correct: 1,
+    explain: <span>الربح = ٠٫٣٠ × ٧٠٠ = ٢١٠ ريال ← ثمن البيع = ٧٠٠ + ٢١٠ = ٩١٠ ريال.</span>,
   },
   {
     id: 7,
-    stem: "٧- زاويتان متكاملتان، قياس إحداهما ١٢٥°، فقياس الزاوية الأخرى :",
-    options: ["٥٥°", "٦٥°", "٣٥°", "٤٥°"],
-    correct: 0,
-    explain: <span>مجموع الزاويتين المتكاملتين = ١٨٠° ← الزاوية الأخرى = ١٨٠° − ١٢٥° = ٥٥°.</span>,
-  },
-  {
-    id: 8,
-    stem: "٨- زاد طول طالب من ١٢٠ سم إلى ١٣٨ سم بين عمر ٦ سنوات و٩ سنوات، فمعدل تغير طوله :",
-    options: ["٣ سم / سنة", "١٨ سم / سنة", "٤ سم / سنة", "٦ سم / سنة"],
+    stem: "٧- ما العدد الذي ١٨ ٪ منه تساوي ٥٤ ؟",
+    options: ["١٥٠", "٤٠٠", "٢٨٠", "٣٠٠"],
     correct: 3,
     explain: (
       <span>
-        معدل التغير = <F num="التغير في الطول" den="التغير في العمر" /> = <F num="١٣٨ − ١٢٠" den="٩ − ٦" /> ={" "}
-        <F num="١٨" den="٣" /> = ٦ سم / سنة.
+        ٥٤ = ٠٫١٨ × ك ← ك = <F num="٥٤" den="٠٫١٨" /> = ٣٠٠.
       </span>
     ),
+  },
+  {
+    id: 8,
+    stem: "٨- التغير المئوي في كمية الأقراص المبيعة الذي يعبر عن نقصان مئوي :",
+    options: [
+      <span key="a">العدد الأصلي : ٢٥<br />العدد الجديد : ٤٥</span>,
+      <span key="b">العدد الأصلي : ٢٥<br />العدد الجديد : ٢٠</span>,
+      <span key="c">العدد الأصلي : ٢٥<br />العدد الجديد : ٣٥</span>,
+      <span key="d">العدد الأصلي : ٢٥<br />العدد الجديد : ٣٠</span>,
+    ],
+    correct: 1,
+    explain: (
+      <span>
+        النقصان المئوي يحدث عندما يقل العدد الجديد عن الأصلي (٢٠ &lt; ٢٥) : <F num="٢٥ − ٢٠" den="٢٥" /> = ٠٫٢٠ = ٢٠ ٪ نقصان.
+      </span>
+    ),
+  },
+  {
+    id: 9,
+    stem: "٩- الكسر الاعتيادي المكافئ لـ ٢٠ ٪ :",
+    options: [
+      <F key="a" num="١" den="٥" />,
+      <F key="b" num="٣" den="٥" />,
+      <F key="c" num="٢" den="٥" />,
+      <F key="d" num="٤" den="٥" />,
+    ],
+    correct: 0,
+    explain: (
+      <span>
+        ٢٠ ٪ = <F num="٢٠" den="١٠٠" /> = <F num="١" den="٥" />.
+      </span>
+    ),
+  },
+  {
+    id: 10,
+    stem: "١٠- المبلغ الذي يدفعه المشتري يسمى :",
+    options: ["التغير المئوي", "ثمن البيع", "الزيادة المئوية", "النقصان المئوي"],
+    correct: 1,
+    explain: <span>المبلغ الذي يدفعه المشتري هو ثمن البيع.</span>,
   },
 ];
 
@@ -153,87 +190,47 @@ interface TF {
   explain: React.ReactNode;
 }
 
-// Q2: 4 True/False x 1 mark = 4 marks
+// Q2: 6 True/False (same statements and order as the source exam), 6 marks
 const tfs: TF[] = [
   {
     id: 1,
-    statement: (
-      <span>
-        تقدير ٣٣ ٪ من ٦٠ باستعمال الأعداد المتناغمة يساوي ٢٠ تقريباً.
-      </span>
-    ),
+    statement: "إذا كانت الكميتان متناسبتين فإن النسبة بينهما ثابتة.",
     isTrue: true,
-    explain: (
-      <span>
-        ٣٣ ٪ ≈ <F num="١" den="٣" /> ← <F num="١" den="٣" /> × ٦٠ = ٢٠.
-      </span>
-    ),
+    explain: <span>في العلاقة المتناسبة تكون النسبة بين الكميتين ثابتة.</span>,
   },
   {
     id: 2,
-    statement: "إذا انخفض سعر سلعة من ٨٠ ريالاً إلى ٦٠ ريالاً فإن التغير المئوي زيادة بنسبة ٢٥ ٪.",
-    isTrue: false,
-    explain: (
-      <span>
-        التغير = ٦٠ − ٨٠ = −٢٠ ← <F num="٢٠" den="٨٠" /> = ٢٥ ٪ نقصان وليست زيادة.
-      </span>
-    ),
+    statement: "يسمى المبلغ الذي يتم طرحه من المبلغ الأصلي خصماً.",
+    isTrue: true,
+    explain: <span>المبلغ المطروح من المبلغ الأصلي يسمى الخصم.</span>,
   },
   {
     id: 3,
-    statement: "الزاويتان المتناظرتان الناتجتان عن قطع مستقيمين متوازيين بمستقيم ثالث متطابقتان.",
-    isTrue: true,
-    explain: <span>الزوايا المتناظرة عند توازي المستقيمين متطابقة.</span>,
+    statement: "إذا كان عامل المقياس أكبر من ١ فإن التمدد يكون تصغير.",
+    isTrue: false,
+    explain: <span>إذا كان عامل المقياس أكبر من ١ فالتمدد تكبير، وإذا كان بين ٠ و ١ فهو تصغير.</span>,
   },
   {
     id: 4,
+    statement: "تسمى العلاقة التي تمثل بيانياً بخط مستقيم علاقة خطية.",
+    isTrue: true,
+    explain: <span>العلاقة التي تمثل بخط مستقيم هي علاقة خطية.</span>,
+  },
+  {
+    id: 5,
+    statement: "العددان المتناغمان عددان يسهل ضربهما ذهنياً.",
+    isTrue: true,
+    explain: <span>الأعداد المتناغمة أعداد يسهل التعامل معها ذهنياً (كالضرب والقسمة).</span>,
+  },
+  {
+    id: 6,
     statement: (
       <span>
-        صورة النقطة <Pt>( ٣ ، ٥ )</Pt> بعد انعكاسها حول المحور السيني هي <Pt>( −٣ ، ٥ )</Pt>.
+        التغير المئوي = <F num="مقدار التغير" den="الكمية الأصلية" />
       </span>
     ),
-    isTrue: false,
-    explain: (
-      <span>
-        الانعكاس حول المحور السيني يغير إشارة الإحداثي الصادي فقط: <Pt>( ٣ ، −٥ )</Pt>.
-      </span>
-    ),
-  },
-];
-
-// Q3: 4 fill-ins x 1 mark = 4 marks
-const fills: { id: number; text: React.ReactNode; answer: string; explain: React.ReactNode }[] = [
-  {
-    id: 1,
-    text: "ثمن بيع سلعة ثمن شرائها ٥٠٠ ريال وبنسبة ربح ٢٠ ٪ يساوي (",
-    answer: "٦٠٠",
-    explain: <span>الربح = ٠٫٢٠ × ٥٠٠ = ١٠٠ ← ثمن البيع = ٥٠٠ + ١٠٠ = ٦٠٠ ريال.</span>,
-  },
-  {
-    id: 2,
-    text: "العدد الذي ١٢ ٪ منه تساوي ٣٦ هو (",
-    answer: "٣٠٠",
-    explain: <span>٣٦ = ٠٫١٢ × ك ← ك = ٣٦ ÷ ٠٫١٢ = ٣٠٠.</span>,
-  },
-  {
-    id: 3,
-    text: (
-      <span>
-        قيمة س في التناسب <F num="٥" den="٨" /> = <F num="س" den="٣٢" /> هي (
-      </span>
-    ),
-    answer: "٢٠",
-    explain: (
-      <span>
-        الضرب التبادلي: ٨ س = ٥ × ٣٢ = ١٦٠ ← س = ١٦٠ ÷ ٨ = ٢٠.
-      </span>
-    ),
-  },
-  {
-    id: 4,
-    text: "قياس الزاوية المتممة لزاوية قياسها ٢٨° هو (",
-    answer: "٦٢°",
-    explain: <span>مجموع الزاويتين المتتامتين = ٩٠° ← ٩٠° − ٢٨° = ٦٢°.</span>,
+    isTrue: true,
+    explain: <span>التغير المئوي هو نسبة مقدار التغير إلى الكمية الأصلية.</span>,
   },
 ];
 
@@ -298,7 +295,7 @@ function Part1(p: BodyProps) {
     <>
       {/* ===== Q1 : MCQ (8 marks) ===== */}
       <div style={{ marginBottom: "1.1em" }}>
-        <SectionTitle title="السؤال الأول : اختر الإجابة الصحيحة فيما يأتي :" marks="٨" />
+        <SectionTitle title="السؤال الأول : اختر الإجابة الصحيحة لما يلي :" marks="١٠" />
         {mcqs.map((q) => {
           const key = `mcq-${q.id}`;
           const open = p.reveal(key);
@@ -311,7 +308,7 @@ function Part1(p: BodyProps) {
               style={{
                 border: "1.5px solid #000",
                 borderRadius: "6px",
-                marginBottom: p.pdf ? "0.28em" : "0.6em",
+                marginBottom: p.pdf ? "0.2em" : "0.6em",
                 overflow: "hidden",
                 background: "#fff",
                 breakInside: "avoid",
@@ -375,58 +372,6 @@ function Part1(p: BodyProps) {
         })}
       </div>
 
-      <PartFill {...p} />
-    </>
-  );
-}
-
-function PartFill(p: BodyProps) {
-  const ans = (key: string, v: string, len = 12) => (
-    <span
-      style={{
-        display: "inline-block",
-        minWidth: "5em",
-        textAlign: "center",
-        fontWeight: "bold",
-        color: p.reveal(key) ? "#dc2626" : "#94a3b8",
-      }}
-    >
-      {p.reveal(key) ? v : dots(len)}
-    </span>
-  );
-  const box: React.CSSProperties = {
-    border: "1.5px solid #000",
-    borderRadius: "6px",
-    padding: p.pdf ? "0.25em 0.9em" : "0.9em 1.1em",
-    background: "#fff",
-    breakInside: "avoid",
-  };
-  return (
-    <>
-      {/* ===== Q3 : Fill in (4 marks) ===== */}
-      <div style={{ marginBottom: "0.6em" }}>
-        <SectionTitle title="السؤال الثاني : أكمل الفراغات الآتية :" marks="٤" />
-        <div style={p.pdf ? { display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: "0.5em" } : {}}>
-        {fills.map((f) => {
-          const key = `fill-${f.id}`;
-          const open = p.reveal(key);
-          const c = click(p, key);
-          return (
-            <div key={f.id} onClick={c.onClick} style={{ ...box, ...c.style, marginBottom: p.pdf ? "0.3em" : "0.6em" }}>
-              <div style={{ fontWeight: "bold", lineHeight: p.pdf ? 1.6 : 2 }}>
-                {f.id}- {f.text} {ans(key, f.answer, 14)} )
-              </div>
-              {open && (
-                <div style={{ color: "#dc2626", fontWeight: "bold", fontSize: "0.88em", borderTop: "1px dashed #fdba74", paddingTop: "0.1em" }}>
-                  الحل : {f.explain}
-                </div>
-              )}
-            </div>
-          );
-        })}
-        </div>
-      </div>
-
     </>
   );
 }
@@ -434,9 +379,9 @@ function PartFill(p: BodyProps) {
 function PartTF(p: BodyProps) {
   return (
     <>
-      {/* ===== Q2 : True / False (4 marks) ===== */}
-      <div style={{ marginBottom: "0.6em" }}>
-        <SectionTitle title="السؤال الثالث : ضع علامة ( ✓ ) أمام العبارة الصحيحة وعلامة ( ✗ ) أمام العبارة الخاطئة :" marks="٤" />
+      {/* ===== Q2 : True / False (6 marks) ===== */}
+      <div style={{ marginBottom: "1.1em" }}>
+        <SectionTitle title="السؤال الثاني : ضع علامة ( ✓ ) أمام العبارة الصحيحة وعلامة ( ✗ ) أمام العبارة الخاطئة :" marks="٦" />
         {tfs.map((t) => {
           const key = `tf-${t.id}`;
           const open = p.reveal(key);
@@ -448,14 +393,14 @@ function PartTF(p: BodyProps) {
               style={{
                 border: "1.5px solid #000",
                 borderRadius: "6px",
-                marginBottom: p.pdf ? "0.35em" : "0.6em",
+                marginBottom: p.pdf ? "0.4em" : "0.6em",
                 overflow: "hidden",
                 background: "#fff",
                 breakInside: "avoid",
                 ...c.style,
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: "0.8em", padding: p.pdf ? "0.25em 0.8em" : "0.6em 0.9em" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.8em", padding: p.pdf ? "0.35em 0.8em" : "0.6em 0.9em" }}>
                 <span style={{ flex: 1, fontWeight: "bold" }}>
                   {t.id}- {t.statement}
                 </span>
@@ -483,20 +428,6 @@ function PartTF(p: BodyProps) {
 }
 
 function Part2(p: BodyProps) {
-  const ans = (key: string, v: string, len = 12) => (
-    <span
-      style={{
-        display: "inline-block",
-        minWidth: "5em",
-        textAlign: "center",
-        fontWeight: "bold",
-        color: p.reveal(key) ? "#dc2626" : "#94a3b8",
-      }}
-    >
-      {p.reveal(key) ? v : dots(len)}
-    </span>
-  );
-
   const box: React.CSSProperties = {
     border: "1.5px solid #000",
     borderRadius: "6px",
@@ -505,74 +436,68 @@ function Part2(p: BodyProps) {
     background: "#fff",
     breakInside: "avoid",
   };
-
-  const q4aOpen = p.reveal("q4a");
-  const q4bOpen = p.reveal("q4b");
+  const aOpen = p.reveal("q3a");
+  const bOpen = p.reveal("q3b");
+  const ca = click(p, "q3a");
+  const cb = click(p, "q3b");
+  const red = (open: boolean): React.CSSProperties => ({ color: open ? "#dc2626" : "#94a3b8", fontWeight: "bold" });
 
   return (
     <>
       <PartTF {...p} />
-      {/* ===== Q4 : Applied (4 marks) ===== */}
-      <div style={{ marginBottom: "0.6em" }}>
-        <SectionTitle title="السؤال الرابع : أجب عما يأتي :" marks="٤" />
 
-        {/* أ) parallel lines */}
-        <div onClick={click(p, "q4a").onClick} style={{ ...box, ...click(p, "q4a").style }}>
+      {/* ===== Q3 : Applied (4 marks) ===== */}
+      <div style={{ marginBottom: "0.6em" }}>
+        <SectionTitle title="السؤال الثالث :" marks="٤" />
+
+        {/* أ) solve the proportion */}
+        <div onClick={ca.onClick} style={{ ...box, ...ca.style }}>
+          <div style={{ fontWeight: "bold", display: "flex", justifyContent: "space-between", marginBottom: "0.5em" }}>
+            <span>
+              أ ) حل التناسب : <F num="٣" den="٦" /> = <F num="س" den="٤" />
+            </span>
+            <span style={{ color: "#475569", fontSize: "0.92em" }}>( درجتان )</span>
+          </div>
+          <div style={{ minHeight: p.pdf ? "3.4em" : "4.5em", lineHeight: 2.1 }}>
+            {aOpen ? (
+              <div style={red(true)}>
+                الضرب التبادلي : ٦ × س = ٣ × ٤ ← ٦ س = ١٢ ← س = <F num="١٢" den="٦" /> = ٢
+                <div>
+                  س = ٢
+                </div>
+              </div>
+            ) : (
+              <span style={red(false)}>{dots(60)}</span>
+            )}
+          </div>
+        </div>
+
+        {/* ب) similar triangles */}
+        <div onClick={cb.onClick} style={{ ...box, ...cb.style }}>
           <div style={{ fontWeight: "bold", display: "flex", justifyContent: "space-between", marginBottom: "0.4em" }}>
-            <span>أ ) في الشكل المجاور ل١ // ل٢ ، أوجد قياس كل من الزاويتين س ، ص :</span>
+            <span>ب ) من الشكل المقابل أوجد ارتفاع العمود ع ؟</span>
             <span style={{ color: "#475569", fontSize: "0.92em" }}>( درجتان )</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "1.2em" }}>
             <img
-              src="/math_g8_m3_assets/q4a_parallel_lines.png"
-              alt="مستقيمان متوازيان يقطعهما مستقيم ثالث"
-              style={{ width: p.pdf ? "270px" : "340px", height: "auto", display: "block" }}
+              src="/math_g8_m3_assets/q3b_similar_triangles.png"
+              alt="مثلثان متشابهان: الارتفاع ٩ م، القاعدة ١٥ م، الجزء ٧ م، الارتفاع المجهول ع"
+              style={{ width: p.pdf ? "255px" : "340px", height: "auto", display: "block" }}
             />
-            <div style={{ flex: 1, lineHeight: 2.1, fontWeight: "bold" }}>
-              <div>
-                ق ( ∠ س ) = {ans("q4a", "١١٥°", 14)}
-                {q4aOpen && <span style={{ color: "#dc2626", fontSize: "0.88em" }}> (زاويتان متناظرتان)</span>}
-              </div>
-              <div>
-                ق ( ∠ ص ) = {ans("q4a", "٦٥°", 14)}
-                {q4aOpen && <span style={{ color: "#dc2626", fontSize: "0.88em" }}> (١٨٠° − ١١٥°)</span>}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ب) reflection */}
-        <div onClick={click(p, "q4b").onClick} style={{ ...box, ...click(p, "q4b").style }}>
-          <div style={{ fontWeight: "bold", display: "flex", justifyContent: "space-between", marginBottom: "0.4em" }}>
-            <span>
-              ب ) المثلث أ ب جـ رءوسه أ <Pt>( ١ ، ٢ )</Pt> ، ب <Pt>( ٤ ، ٢ )</Pt> ، جـ <Pt>( ٤ ، ٤ )</Pt> ، اكتب
-              إحداثيات رءوس صورته بعد انعكاسه حول المحور السيني :
-            </span>
-            <span style={{ color: "#475569", fontSize: "0.92em", whiteSpace: "nowrap" }}>( درجتان )</span>
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "1.2em" }}>
-            <img
-              src={q4bOpen ? "/math_g8_m3_assets/q4b_plane_answer.png" : "/math_g8_m3_assets/q4b_plane.png"}
-              alt="المستوى الإحداثي والمثلث أ ب جـ"
-              style={{ height: p.pdf ? "225px" : "300px", width: "auto", display: "block" }}
-            />
-            <div style={{ flex: 1, lineHeight: 2.2, fontWeight: "bold" }}>
-              {[
-                ["أ′", "( ١ ، −٢ )"],
-                ["ب′", "( ٤ ، −٢ )"],
-                ["جـ′", "( ٤ ، −٤ )"],
-              ].map(([n, v]) => (
-                <div key={n}>
-                  {n} ={" "}
-                  <span style={{ display: "inline-block", minWidth: "7em", textAlign: "center", color: q4bOpen ? "#dc2626" : "#94a3b8" }}>
-                    {q4bOpen ? <Pt>{v}</Pt> : dots(14)}
-                  </span>
+            <div style={{ flex: 1, lineHeight: 2.2 }}>
+              {bOpen ? (
+                <div style={red(true)}>
+                  <div>المثلثان متشابهان ← الأضلاع المتناظرة متناسبة :</div>
+                  <div>
+                    <F num="ع" den="٩" /> = <F num="٧" den="١٥" />
+                  </div>
+                  <div>١٥ × ع = ٧ × ٩ ← ١٥ ع = ٦٣</div>
+                  <div>
+                    ع = <F num="٦٣" den="١٥" /> = ٤٫٢ م
+                  </div>
                 </div>
-              ))}
-              {q4bOpen && (
-                <div style={{ color: "#dc2626", fontSize: "0.88em" }}>
-                  الانعكاس حول المحور السيني : <Pt>( س ، ص )</Pt> ← <Pt>( س ، −ص )</Pt>
-                </div>
+              ) : (
+                <span style={red(false)}>{dots(40)}</span>
               )}
             </div>
           </div>
