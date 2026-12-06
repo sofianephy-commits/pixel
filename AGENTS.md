@@ -34,7 +34,7 @@
 >    - NEVER include recurring subheaders like `تابع : ...` at the top of pages to save valuable vertical space.
 >    - In the PDF header of the Answer Key, always label it `[ نموذج الإجابة ]` (never `[ نموذج الإجابة فقط ]` or `[ نموذج الإجابة الرسمي ]`).
 >    - In the Answer Key footer, use `تم بحمد الله • نموذج الإجابة`.
->    - In the Question Paper footer, use `انتهت الأسئلة • مع تمنياتنا لكم بالتوفيق والنجاح`.
+>    - In the Question Paper footer, use `انتهت الأسئلة • موادي تتمنى لكم التوفيق والنجاح`.
 > 4. **Answer Key Conciseness**:
 >    - Answer Key PDFs must strictly contain concise approved answers and steps only without long theoretical dissertation or lecture explanations ("دون الشرح"), ensuring the document fits perfectly without spilling into extra pages.
 > 5. **MCQ Options Border Separation in RTL**:
@@ -75,7 +75,7 @@
 > 10. **True/False Questions Presentation (حظر كتابة كلمتي 'صح' أو 'خطأ' بجانب الرمز - الاكتفاء بالرمز فقط)**:
 >    - In all True/False questions (صح أو خطأ) across all exams (both on screen and in PDF export), NEVER display the word `صح` or `خطأ` next to the symbol.
 >    - Strictly and exclusively display the symbol inside parentheses: `( ✓ )` for true, and `( ✗ )` for false (never `صح ( ✓ )` or `خطأ ( ✗ )`).
-> 11. **Exam Ending Footer Note (إلزامية عبارة 'انتهت الأسئلة • مع تمنياتنا لكم بالتوفيق والنجاح' في نهاية جميع الاختبارات)**:
+> 11. **Exam Ending Footer Note (إلزامية عبارة 'انتهت الأسئلة • موادي تتمنى لكم التوفيق والنجاح' في نهاية جميع الاختبارات)**:
 >    - Always include the official closing footer note at the very end of every exam and quiz, both on screen inside the main container and in the PDF export:
 >      ```tsx
 >      {/* Footer Note */}
@@ -90,8 +90,11 @@
 >          color: "#64748b",
 >        }}
 >      >
->        انتهت الأسئلة • مع تمنياتنا لكم بالتوفيق والنجاح
+>        انتهت الأسئلة • موادي تتمنى لكم التوفيق والنجاح
 >      </div>
 >      ```
+> 12. **Preserving Existing Exams & Incrementing Model Numbers (`1`, `2`, `3`...) (حظر استبدال المواضيع السابقة دائماً):**
+>    - NEVER overwrite, replace, or remove an existing exam file or its button (`1`) in `src/routes/index.tsx` when adding a new exam for the same grade, subject, and period.
+>    - Always check `src/routes/index.tsx` first: if model `1` already exists in that cell (e.g., `اختبار الفترة 2` with `badgeLabel: "1"`), keep the existing model and file 100% untouched, create a new distinct route file (e.g., `math-g9-p2.tsx`), and add a new entry immediately after it with `badgeLabel: "2"` (or `"3"`, ...) so buttons appear side-by-side (`1` `2` `3`).
 <!-- RULE:END -->
 

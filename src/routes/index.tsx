@@ -171,6 +171,15 @@ const subjectsData = [
         date: "٢٠٢٦/١٠/١١",
         path: "/science-g5-m1",
         badgeColor: "red",
+      },
+      {
+        id: "science-g5-m2",
+        title: "اختبار الفترة 2",
+        grade: "الصف الخامس الابتدائي - الفترة الثانية",
+        date: "٢٠٢٦/١٢/٠٣",
+        path: "/science-g5-m2",
+        badgeColor: "red",
+        badgeLabel: "1",
       }
     ]
   },
@@ -194,6 +203,15 @@ const subjectsData = [
         date: "٢٠٢٦/١٠/١١",
         path: "/science-g6-m1",
         badgeColor: "red",
+      },
+      {
+        id: "science-g6-p2",
+        title: "اختبار الفترة 2",
+        grade: "الصف السادس الابتدائي - الفترة الثانية",
+        date: "٢٠٢٦/١٢/٠٣",
+        path: "/science-g6-p2",
+        badgeColor: "red",
+        badgeLabel: "1",
       },
       {
         id: "science-g6-m2",
@@ -232,6 +250,15 @@ const subjectsData = [
         path: "/science-g7-m1",
         badgeColor: "red",
       },
+      {
+        id: "science-g7-m2",
+        title: "اختبار الفترة 2",
+        grade: "الصف الأول المتوسط - الفترة الثانية",
+        date: "١٤٤٨/٠٥/٠٩",
+        path: "/science-g7-m2",
+        badgeColor: "red",
+        badgeLabel: "1",
+      },
     ],
   },
   {
@@ -248,6 +275,15 @@ const subjectsData = [
         path: "/science-g8-m1",
         badgeColor: "red",
       },
+      {
+        id: "science-g8-m2",
+        title: "اختبار الفترة 2",
+        grade: "الصف الثاني المتوسط - الفترة الثانية",
+        date: "٢٠٢٦/١٢/٠٣",
+        path: "/science-g8-m2",
+        badgeColor: "red",
+        badgeLabel: "1",
+      },
     ],
   },
   {
@@ -263,6 +299,15 @@ const subjectsData = [
         date: "٢٠٢٦/١٠/٠٨",
         path: "/science-g9-m1",
         badgeColor: "red",
+      },
+      {
+        id: "science-g9-m2",
+        title: "اختبار الفترة 2",
+        grade: "الصف الثالث المتوسط - الفترة الثانية",
+        date: "٢٠٢٦/١٢/٠٣",
+        path: "/science-g9-m2",
+        badgeColor: "red",
+        badgeLabel: "1",
       },
       {
         id: "science-g9-diagnostic",
@@ -716,6 +761,15 @@ const subjectsData = [
         badgeLabel: "2",
       },
       {
+        id: "math-g4-p2",
+        title: "اختبار الفترة 2",
+        grade: "الصف الرابع الابتدائي - الفترة الثانية",
+        date: "١٤٤٨/٠٥/٠٨",
+        path: "/math-g4-p2",
+        badgeColor: "red",
+        badgeLabel: "1",
+      },
+      {
         id: "math-g4-m1",
         title: "نموذج 1",
         grade: "الصف الرابع الابتدائي - الفترة الأولى",
@@ -759,6 +813,15 @@ const subjectsData = [
         path: "/math-g9-m2",
         badgeColor: "red",
         badgeLabel: "1",
+      },
+      {
+        id: "math-g9-p2",
+        title: "اختبار الفترة 2",
+        grade: "الصف الثالث المتوسط - الفترة الثانية",
+        date: "١٤٤٨/٠٥/٠٨",
+        path: "/math-g9-p2",
+        badgeColor: "red",
+        badgeLabel: "2",
       },
       {
         id: "math-g9-ch3",

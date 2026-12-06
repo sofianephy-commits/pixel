@@ -43,6 +43,7 @@ import { Route as MathG4RouteImport } from './routes/math-g4'
 import { Route as MathG4DiagnosticRouteImport } from './routes/math-g4-diagnostic'
 import { Route as MathG4M2RouteImport } from './routes/math-g4-m2'
 import { Route as MathG4MidtermRouteImport } from './routes/math-g4-midterm'
+import { Route as MathG4P2RouteImport } from './routes/math-g4-p2'
 import { Route as MathG5Ch4RouteImport } from './routes/math-g5-ch4'
 import { Route as MathG5DiagnosticRouteImport } from './routes/math-g5-diagnostic'
 import { Route as MathG5M1RouteImport } from './routes/math-g5-m1'
@@ -65,20 +66,26 @@ import { Route as MathG9DiagnosticRouteImport } from './routes/math-g9-diagnosti
 import { Route as MathG9Diagnostic2RouteImport } from './routes/math-g9-diagnostic-2'
 import { Route as MathG9M1RouteImport } from './routes/math-g9-m1'
 import { Route as MathG9M2RouteImport } from './routes/math-g9-m2'
+import { Route as MathG9P2RouteImport } from './routes/math-g9-p2'
 import { Route as ScienceG4DiagnosticRouteImport } from './routes/science-g4-diagnostic'
 import { Route as ScienceG4M1RouteImport } from './routes/science-g4-m1'
 import { Route as ScienceG5DiagnosticRouteImport } from './routes/science-g5-diagnostic'
 import { Route as ScienceG5M1RouteImport } from './routes/science-g5-m1'
+import { Route as ScienceG5M2RouteImport } from './routes/science-g5-m2'
 import { Route as ScienceG6DiagnosticRouteImport } from './routes/science-g6-diagnostic'
 import { Route as ScienceG6M1RouteImport } from './routes/science-g6-m1'
 import { Route as ScienceG6M2RouteImport } from './routes/science-g6-m2'
 import { Route as ScienceG6M3RouteImport } from './routes/science-g6-m3'
 import { Route as ScienceG6M4RouteImport } from './routes/science-g6-m4'
+import { Route as ScienceG6P2RouteImport } from './routes/science-g6-p2'
 import { Route as ScienceG7M1RouteImport } from './routes/science-g7-m1'
+import { Route as ScienceG7M2RouteImport } from './routes/science-g7-m2'
 import { Route as ScienceG8M1RouteImport } from './routes/science-g8-m1'
+import { Route as ScienceG8M2RouteImport } from './routes/science-g8-m2'
 import { Route as ScienceG9DiagnosticRouteImport } from './routes/science-g9-diagnostic'
 import { Route as ScienceG9Diagnostic2RouteImport } from './routes/science-g9-diagnostic-2'
 import { Route as ScienceG9M1RouteImport } from './routes/science-g9-m1'
+import { Route as ScienceG9M2RouteImport } from './routes/science-g9-m2'
 import { Route as SocialG4M1RouteImport } from './routes/social-g4-m1'
 import { Route as SocialG4U1RouteImport } from './routes/social-g4-u1'
 import { Route as SocialG5M1RouteImport } from './routes/social-g5-m1'
@@ -257,6 +264,11 @@ const MathG4MidtermRoute = MathG4MidtermRouteImport.update({
   path: '/math-g4-midterm',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MathG4P2Route = MathG4P2RouteImport.update({
+  id: '/math-g4-p2',
+  path: '/math-g4-p2',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MathG5Ch4Route = MathG5Ch4RouteImport.update({
   id: '/math-g5-ch4',
   path: '/math-g5-ch4',
@@ -367,6 +379,11 @@ const MathG9M2Route = MathG9M2RouteImport.update({
   path: '/math-g9-m2',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MathG9P2Route = MathG9P2RouteImport.update({
+  id: '/math-g9-p2',
+  path: '/math-g9-p2',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScienceG4DiagnosticRoute = ScienceG4DiagnosticRouteImport.update({
   id: '/science-g4-diagnostic',
   path: '/science-g4-diagnostic',
@@ -385,6 +402,11 @@ const ScienceG5DiagnosticRoute = ScienceG5DiagnosticRouteImport.update({
 const ScienceG5M1Route = ScienceG5M1RouteImport.update({
   id: '/science-g5-m1',
   path: '/science-g5-m1',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScienceG5M2Route = ScienceG5M2RouteImport.update({
+  id: '/science-g5-m2',
+  path: '/science-g5-m2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScienceG6DiagnosticRoute = ScienceG6DiagnosticRouteImport.update({
@@ -412,14 +434,29 @@ const ScienceG6M4Route = ScienceG6M4RouteImport.update({
   path: '/science-g6-m4',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScienceG6P2Route = ScienceG6P2RouteImport.update({
+  id: '/science-g6-p2',
+  path: '/science-g6-p2',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScienceG7M1Route = ScienceG7M1RouteImport.update({
   id: '/science-g7-m1',
   path: '/science-g7-m1',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScienceG7M2Route = ScienceG7M2RouteImport.update({
+  id: '/science-g7-m2',
+  path: '/science-g7-m2',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScienceG8M1Route = ScienceG8M1RouteImport.update({
   id: '/science-g8-m1',
   path: '/science-g8-m1',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScienceG8M2Route = ScienceG8M2RouteImport.update({
+  id: '/science-g8-m2',
+  path: '/science-g8-m2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScienceG9DiagnosticRoute = ScienceG9DiagnosticRouteImport.update({
@@ -435,6 +472,11 @@ const ScienceG9Diagnostic2Route = ScienceG9Diagnostic2RouteImport.update({
 const ScienceG9M1Route = ScienceG9M1RouteImport.update({
   id: '/science-g9-m1',
   path: '/science-g9-m1',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScienceG9M2Route = ScienceG9M2RouteImport.update({
+  id: '/science-g9-m2',
+  path: '/science-g9-m2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SocialG4M1Route = SocialG4M1RouteImport.update({
@@ -508,6 +550,7 @@ export interface FileRoutesByFullPath {
   '/math-g4-diagnostic': typeof MathG4DiagnosticRoute
   '/math-g4-m2': typeof MathG4M2Route
   '/math-g4-midterm': typeof MathG4MidtermRoute
+  '/math-g4-p2': typeof MathG4P2Route
   '/math-g5-ch4': typeof MathG5Ch4Route
   '/math-g5-diagnostic': typeof MathG5DiagnosticRoute
   '/math-g5-m1': typeof MathG5M1Route
@@ -530,20 +573,26 @@ export interface FileRoutesByFullPath {
   '/math-g9-diagnostic-2': typeof MathG9Diagnostic2Route
   '/math-g9-m1': typeof MathG9M1Route
   '/math-g9-m2': typeof MathG9M2Route
+  '/math-g9-p2': typeof MathG9P2Route
   '/science-g4-diagnostic': typeof ScienceG4DiagnosticRoute
   '/science-g4-m1': typeof ScienceG4M1Route
   '/science-g5-diagnostic': typeof ScienceG5DiagnosticRoute
   '/science-g5-m1': typeof ScienceG5M1Route
+  '/science-g5-m2': typeof ScienceG5M2Route
   '/science-g6-diagnostic': typeof ScienceG6DiagnosticRoute
   '/science-g6-m1': typeof ScienceG6M1Route
   '/science-g6-m2': typeof ScienceG6M2Route
   '/science-g6-m3': typeof ScienceG6M3Route
   '/science-g6-m4': typeof ScienceG6M4Route
+  '/science-g6-p2': typeof ScienceG6P2Route
   '/science-g7-m1': typeof ScienceG7M1Route
+  '/science-g7-m2': typeof ScienceG7M2Route
   '/science-g8-m1': typeof ScienceG8M1Route
+  '/science-g8-m2': typeof ScienceG8M2Route
   '/science-g9-diagnostic': typeof ScienceG9DiagnosticRoute
   '/science-g9-diagnostic-2': typeof ScienceG9Diagnostic2Route
   '/science-g9-m1': typeof ScienceG9M1Route
+  '/science-g9-m2': typeof ScienceG9M2Route
   '/social-g4-m1': typeof SocialG4M1Route
   '/social-g4-u1': typeof SocialG4U1Route
   '/social-g5-m1': typeof SocialG5M1Route
@@ -587,6 +636,7 @@ export interface FileRoutesByTo {
   '/math-g4-diagnostic': typeof MathG4DiagnosticRoute
   '/math-g4-m2': typeof MathG4M2Route
   '/math-g4-midterm': typeof MathG4MidtermRoute
+  '/math-g4-p2': typeof MathG4P2Route
   '/math-g5-ch4': typeof MathG5Ch4Route
   '/math-g5-diagnostic': typeof MathG5DiagnosticRoute
   '/math-g5-m1': typeof MathG5M1Route
@@ -609,20 +659,26 @@ export interface FileRoutesByTo {
   '/math-g9-diagnostic-2': typeof MathG9Diagnostic2Route
   '/math-g9-m1': typeof MathG9M1Route
   '/math-g9-m2': typeof MathG9M2Route
+  '/math-g9-p2': typeof MathG9P2Route
   '/science-g4-diagnostic': typeof ScienceG4DiagnosticRoute
   '/science-g4-m1': typeof ScienceG4M1Route
   '/science-g5-diagnostic': typeof ScienceG5DiagnosticRoute
   '/science-g5-m1': typeof ScienceG5M1Route
+  '/science-g5-m2': typeof ScienceG5M2Route
   '/science-g6-diagnostic': typeof ScienceG6DiagnosticRoute
   '/science-g6-m1': typeof ScienceG6M1Route
   '/science-g6-m2': typeof ScienceG6M2Route
   '/science-g6-m3': typeof ScienceG6M3Route
   '/science-g6-m4': typeof ScienceG6M4Route
+  '/science-g6-p2': typeof ScienceG6P2Route
   '/science-g7-m1': typeof ScienceG7M1Route
+  '/science-g7-m2': typeof ScienceG7M2Route
   '/science-g8-m1': typeof ScienceG8M1Route
+  '/science-g8-m2': typeof ScienceG8M2Route
   '/science-g9-diagnostic': typeof ScienceG9DiagnosticRoute
   '/science-g9-diagnostic-2': typeof ScienceG9Diagnostic2Route
   '/science-g9-m1': typeof ScienceG9M1Route
+  '/science-g9-m2': typeof ScienceG9M2Route
   '/social-g4-m1': typeof SocialG4M1Route
   '/social-g4-u1': typeof SocialG4U1Route
   '/social-g5-m1': typeof SocialG5M1Route
@@ -667,6 +723,7 @@ export interface FileRoutesById {
   '/math-g4-diagnostic': typeof MathG4DiagnosticRoute
   '/math-g4-m2': typeof MathG4M2Route
   '/math-g4-midterm': typeof MathG4MidtermRoute
+  '/math-g4-p2': typeof MathG4P2Route
   '/math-g5-ch4': typeof MathG5Ch4Route
   '/math-g5-diagnostic': typeof MathG5DiagnosticRoute
   '/math-g5-m1': typeof MathG5M1Route
@@ -689,20 +746,26 @@ export interface FileRoutesById {
   '/math-g9-diagnostic-2': typeof MathG9Diagnostic2Route
   '/math-g9-m1': typeof MathG9M1Route
   '/math-g9-m2': typeof MathG9M2Route
+  '/math-g9-p2': typeof MathG9P2Route
   '/science-g4-diagnostic': typeof ScienceG4DiagnosticRoute
   '/science-g4-m1': typeof ScienceG4M1Route
   '/science-g5-diagnostic': typeof ScienceG5DiagnosticRoute
   '/science-g5-m1': typeof ScienceG5M1Route
+  '/science-g5-m2': typeof ScienceG5M2Route
   '/science-g6-diagnostic': typeof ScienceG6DiagnosticRoute
   '/science-g6-m1': typeof ScienceG6M1Route
   '/science-g6-m2': typeof ScienceG6M2Route
   '/science-g6-m3': typeof ScienceG6M3Route
   '/science-g6-m4': typeof ScienceG6M4Route
+  '/science-g6-p2': typeof ScienceG6P2Route
   '/science-g7-m1': typeof ScienceG7M1Route
+  '/science-g7-m2': typeof ScienceG7M2Route
   '/science-g8-m1': typeof ScienceG8M1Route
+  '/science-g8-m2': typeof ScienceG8M2Route
   '/science-g9-diagnostic': typeof ScienceG9DiagnosticRoute
   '/science-g9-diagnostic-2': typeof ScienceG9Diagnostic2Route
   '/science-g9-m1': typeof ScienceG9M1Route
+  '/science-g9-m2': typeof ScienceG9M2Route
   '/social-g4-m1': typeof SocialG4M1Route
   '/social-g4-u1': typeof SocialG4U1Route
   '/social-g5-m1': typeof SocialG5M1Route
@@ -748,6 +811,7 @@ export interface FileRouteTypes {
     | '/math-g4-diagnostic'
     | '/math-g4-m2'
     | '/math-g4-midterm'
+    | '/math-g4-p2'
     | '/math-g5-ch4'
     | '/math-g5-diagnostic'
     | '/math-g5-m1'
@@ -770,20 +834,26 @@ export interface FileRouteTypes {
     | '/math-g9-diagnostic-2'
     | '/math-g9-m1'
     | '/math-g9-m2'
+    | '/math-g9-p2'
     | '/science-g4-diagnostic'
     | '/science-g4-m1'
     | '/science-g5-diagnostic'
     | '/science-g5-m1'
+    | '/science-g5-m2'
     | '/science-g6-diagnostic'
     | '/science-g6-m1'
     | '/science-g6-m2'
     | '/science-g6-m3'
     | '/science-g6-m4'
+    | '/science-g6-p2'
     | '/science-g7-m1'
+    | '/science-g7-m2'
     | '/science-g8-m1'
+    | '/science-g8-m2'
     | '/science-g9-diagnostic'
     | '/science-g9-diagnostic-2'
     | '/science-g9-m1'
+    | '/science-g9-m2'
     | '/social-g4-m1'
     | '/social-g4-u1'
     | '/social-g5-m1'
@@ -827,6 +897,7 @@ export interface FileRouteTypes {
     | '/math-g4-diagnostic'
     | '/math-g4-m2'
     | '/math-g4-midterm'
+    | '/math-g4-p2'
     | '/math-g5-ch4'
     | '/math-g5-diagnostic'
     | '/math-g5-m1'
@@ -849,20 +920,26 @@ export interface FileRouteTypes {
     | '/math-g9-diagnostic-2'
     | '/math-g9-m1'
     | '/math-g9-m2'
+    | '/math-g9-p2'
     | '/science-g4-diagnostic'
     | '/science-g4-m1'
     | '/science-g5-diagnostic'
     | '/science-g5-m1'
+    | '/science-g5-m2'
     | '/science-g6-diagnostic'
     | '/science-g6-m1'
     | '/science-g6-m2'
     | '/science-g6-m3'
     | '/science-g6-m4'
+    | '/science-g6-p2'
     | '/science-g7-m1'
+    | '/science-g7-m2'
     | '/science-g8-m1'
+    | '/science-g8-m2'
     | '/science-g9-diagnostic'
     | '/science-g9-diagnostic-2'
     | '/science-g9-m1'
+    | '/science-g9-m2'
     | '/social-g4-m1'
     | '/social-g4-u1'
     | '/social-g5-m1'
@@ -906,6 +983,7 @@ export interface FileRouteTypes {
     | '/math-g4-diagnostic'
     | '/math-g4-m2'
     | '/math-g4-midterm'
+    | '/math-g4-p2'
     | '/math-g5-ch4'
     | '/math-g5-diagnostic'
     | '/math-g5-m1'
@@ -928,20 +1006,26 @@ export interface FileRouteTypes {
     | '/math-g9-diagnostic-2'
     | '/math-g9-m1'
     | '/math-g9-m2'
+    | '/math-g9-p2'
     | '/science-g4-diagnostic'
     | '/science-g4-m1'
     | '/science-g5-diagnostic'
     | '/science-g5-m1'
+    | '/science-g5-m2'
     | '/science-g6-diagnostic'
     | '/science-g6-m1'
     | '/science-g6-m2'
     | '/science-g6-m3'
     | '/science-g6-m4'
+    | '/science-g6-p2'
     | '/science-g7-m1'
+    | '/science-g7-m2'
     | '/science-g8-m1'
+    | '/science-g8-m2'
     | '/science-g9-diagnostic'
     | '/science-g9-diagnostic-2'
     | '/science-g9-m1'
+    | '/science-g9-m2'
     | '/social-g4-m1'
     | '/social-g4-u1'
     | '/social-g5-m1'
@@ -986,6 +1070,7 @@ export interface RootRouteChildren {
   MathG4DiagnosticRoute: typeof MathG4DiagnosticRoute
   MathG4M2Route: typeof MathG4M2Route
   MathG4MidtermRoute: typeof MathG4MidtermRoute
+  MathG4P2Route: typeof MathG4P2Route
   MathG5Ch4Route: typeof MathG5Ch4Route
   MathG5DiagnosticRoute: typeof MathG5DiagnosticRoute
   MathG5M1Route: typeof MathG5M1Route
@@ -1008,20 +1093,26 @@ export interface RootRouteChildren {
   MathG9Diagnostic2Route: typeof MathG9Diagnostic2Route
   MathG9M1Route: typeof MathG9M1Route
   MathG9M2Route: typeof MathG9M2Route
+  MathG9P2Route: typeof MathG9P2Route
   ScienceG4DiagnosticRoute: typeof ScienceG4DiagnosticRoute
   ScienceG4M1Route: typeof ScienceG4M1Route
   ScienceG5DiagnosticRoute: typeof ScienceG5DiagnosticRoute
   ScienceG5M1Route: typeof ScienceG5M1Route
+  ScienceG5M2Route: typeof ScienceG5M2Route
   ScienceG6DiagnosticRoute: typeof ScienceG6DiagnosticRoute
   ScienceG6M1Route: typeof ScienceG6M1Route
   ScienceG6M2Route: typeof ScienceG6M2Route
   ScienceG6M3Route: typeof ScienceG6M3Route
   ScienceG6M4Route: typeof ScienceG6M4Route
+  ScienceG6P2Route: typeof ScienceG6P2Route
   ScienceG7M1Route: typeof ScienceG7M1Route
+  ScienceG7M2Route: typeof ScienceG7M2Route
   ScienceG8M1Route: typeof ScienceG8M1Route
+  ScienceG8M2Route: typeof ScienceG8M2Route
   ScienceG9DiagnosticRoute: typeof ScienceG9DiagnosticRoute
   ScienceG9Diagnostic2Route: typeof ScienceG9Diagnostic2Route
   ScienceG9M1Route: typeof ScienceG9M1Route
+  ScienceG9M2Route: typeof ScienceG9M2Route
   SocialG4M1Route: typeof SocialG4M1Route
   SocialG4U1Route: typeof SocialG4U1Route
   SocialG5M1Route: typeof SocialG5M1Route
@@ -1271,6 +1362,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MathG4MidtermRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/math-g4-p2': {
+      id: '/math-g4-p2'
+      path: '/math-g4-p2'
+      fullPath: '/math-g4-p2'
+      preLoaderRoute: typeof MathG4P2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/math-g5-ch4': {
       id: '/math-g5-ch4'
       path: '/math-g5-ch4'
@@ -1425,6 +1523,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MathG9M2RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/math-g9-p2': {
+      id: '/math-g9-p2'
+      path: '/math-g9-p2'
+      fullPath: '/math-g9-p2'
+      preLoaderRoute: typeof MathG9P2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/science-g4-diagnostic': {
       id: '/science-g4-diagnostic'
       path: '/science-g4-diagnostic'
@@ -1451,6 +1556,13 @@ declare module '@tanstack/react-router' {
       path: '/science-g5-m1'
       fullPath: '/science-g5-m1'
       preLoaderRoute: typeof ScienceG5M1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/science-g5-m2': {
+      id: '/science-g5-m2'
+      path: '/science-g5-m2'
+      fullPath: '/science-g5-m2'
+      preLoaderRoute: typeof ScienceG5M2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/science-g6-diagnostic': {
@@ -1488,6 +1600,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ScienceG6M4RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/science-g6-p2': {
+      id: '/science-g6-p2'
+      path: '/science-g6-p2'
+      fullPath: '/science-g6-p2'
+      preLoaderRoute: typeof ScienceG6P2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/science-g7-m1': {
       id: '/science-g7-m1'
       path: '/science-g7-m1'
@@ -1495,11 +1614,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ScienceG7M1RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/science-g7-m2': {
+      id: '/science-g7-m2'
+      path: '/science-g7-m2'
+      fullPath: '/science-g7-m2'
+      preLoaderRoute: typeof ScienceG7M2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/science-g8-m1': {
       id: '/science-g8-m1'
       path: '/science-g8-m1'
       fullPath: '/science-g8-m1'
       preLoaderRoute: typeof ScienceG8M1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/science-g8-m2': {
+      id: '/science-g8-m2'
+      path: '/science-g8-m2'
+      fullPath: '/science-g8-m2'
+      preLoaderRoute: typeof ScienceG8M2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/science-g9-diagnostic': {
@@ -1521,6 +1654,13 @@ declare module '@tanstack/react-router' {
       path: '/science-g9-m1'
       fullPath: '/science-g9-m1'
       preLoaderRoute: typeof ScienceG9M1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/science-g9-m2': {
+      id: '/science-g9-m2'
+      path: '/science-g9-m2'
+      fullPath: '/science-g9-m2'
+      preLoaderRoute: typeof ScienceG9M2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/social-g4-m1': {
@@ -1610,6 +1750,7 @@ const rootRouteChildren: RootRouteChildren = {
   MathG4DiagnosticRoute: MathG4DiagnosticRoute,
   MathG4M2Route: MathG4M2Route,
   MathG4MidtermRoute: MathG4MidtermRoute,
+  MathG4P2Route: MathG4P2Route,
   MathG5Ch4Route: MathG5Ch4Route,
   MathG5DiagnosticRoute: MathG5DiagnosticRoute,
   MathG5M1Route: MathG5M1Route,
@@ -1632,20 +1773,26 @@ const rootRouteChildren: RootRouteChildren = {
   MathG9Diagnostic2Route: MathG9Diagnostic2Route,
   MathG9M1Route: MathG9M1Route,
   MathG9M2Route: MathG9M2Route,
+  MathG9P2Route: MathG9P2Route,
   ScienceG4DiagnosticRoute: ScienceG4DiagnosticRoute,
   ScienceG4M1Route: ScienceG4M1Route,
   ScienceG5DiagnosticRoute: ScienceG5DiagnosticRoute,
   ScienceG5M1Route: ScienceG5M1Route,
+  ScienceG5M2Route: ScienceG5M2Route,
   ScienceG6DiagnosticRoute: ScienceG6DiagnosticRoute,
   ScienceG6M1Route: ScienceG6M1Route,
   ScienceG6M2Route: ScienceG6M2Route,
   ScienceG6M3Route: ScienceG6M3Route,
   ScienceG6M4Route: ScienceG6M4Route,
+  ScienceG6P2Route: ScienceG6P2Route,
   ScienceG7M1Route: ScienceG7M1Route,
+  ScienceG7M2Route: ScienceG7M2Route,
   ScienceG8M1Route: ScienceG8M1Route,
+  ScienceG8M2Route: ScienceG8M2Route,
   ScienceG9DiagnosticRoute: ScienceG9DiagnosticRoute,
   ScienceG9Diagnostic2Route: ScienceG9Diagnostic2Route,
   ScienceG9M1Route: ScienceG9M1Route,
+  ScienceG9M2Route: ScienceG9M2Route,
   SocialG4M1Route: SocialG4M1Route,
   SocialG4U1Route: SocialG4U1Route,
   SocialG5M1Route: SocialG5M1Route,
