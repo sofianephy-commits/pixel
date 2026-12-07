@@ -529,7 +529,7 @@ function generateMathG7M3PDF(isAnswerKey: boolean) {
     <table class="student-bar">
       <tr>
         <td style="width: 65%;"><strong>اسم الطالب :</strong> ............................................................................................</td>
-        <td style="width: 35%;"><strong>رقم الجلوس :</strong> ........................</td>
+        <td style="width: 35%; white-space: nowrap;"><strong>رقم الجلوس :</strong> ..................</td>
       </tr>
     </table>
     ${p1}
@@ -653,10 +653,10 @@ function MathG7M3Page() {
             fontWeight: "bold",
           }}
         >
-          <div style={{ padding: "8px 12px", borderLeft: "1.5px solid #000" }}>
+          <div style={{ padding: "3px 12px", borderLeft: "1.5px solid #000" }}>
             اسم الطالب : ............................................................................................
           </div>
-          <div style={{ padding: "8px 12px" }}>رقم الجلوس : ..............................</div>
+          <div style={{ padding: "3px 12px", whiteSpace: "nowrap" }}>رقم الجلوس : ..................</div>
         </div>
 
         <Part1 reveal={reveal} onToggle={toggleItem} />
