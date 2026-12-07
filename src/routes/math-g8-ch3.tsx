@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import React, { useState } from "react";
 import { ExamHeader } from "../components/ExamHeader";
 import { AudioPlayer } from "../components/AudioPlayer";
+import { downloadHtmlAsPdf } from "../lib/pdfDownload";
 
 export const Route = createFileRoute("/math-g8-ch3")({
   head: () => ({
@@ -1289,16 +1290,7 @@ function generateMathG8Ch3PDF(isAnswerKey: boolean) {
 </body>
 </html>`;
 
-  const printWindow = window.open("", "_blank");
-  if (printWindow) {
-    printWindow.document.open();
-    printWindow.document.write(htmlContent);
-    printWindow.document.close();
-    printWindow.focus();
-    setTimeout(() => {
-      printWindow.print();
-    }, 400);
-  }
+  void downloadHtmlAsPdf(htmlContent);
 }
 
 /* =========================================================================

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import React, { useState } from "react";
 import { ExamHeader } from "../components/ExamHeader";
 import { AudioPlayer } from "../components/AudioPlayer";
+import { downloadHtmlAsPdf } from "../lib/pdfDownload";
 
 export const Route = createFileRoute("/math-g8-m1")({
   head: () => ({
@@ -769,11 +770,6 @@ const mathG8TrueFalse = [
    ========================================================================= */
 
 function generateMathG8M1PDF(isAnswerKey: boolean) {
-  const printWindow = window.open("", "_blank");
-  if (!printWindow) {
-    alert("يرجى السماح بالنوافذ المنبثقة لطباعة الاختبار.");
-    return;
-  }
 
   const getHeaderVal = (id: string, fallback: string) => {
     if (typeof window !== "undefined") {
@@ -1419,9 +1415,7 @@ function generateMathG8M1PDF(isAnswerKey: boolean) {
 </body>
 </html>`;
 
-  printWindow.document.open();
-  printWindow.document.write(html);
-  printWindow.document.close();
+  void downloadHtmlAsPdf(html);
 }
 
 /* =========================================================================

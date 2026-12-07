@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import React, { useState } from "react";
 import { ExamHeader } from "../components/ExamHeader";
+import { downloadHtmlAsPdf } from "../lib/pdfDownload";
 
 export const Route = createFileRoute("/loghati-g6-m1")({
   head: () => ({
@@ -160,11 +161,6 @@ const spellingMCQs = [
    ========================================= */
 
 function generateLoghatiG6M1PDF(isAnswerKey: boolean) {
-  const printWindow = window.open("", "_blank");
-  if (!printWindow) {
-    alert("يرجى السماح بالنوافذ المنبثقة لطباعة الاختبار.");
-    return;
-  }
 
   const titleSuffix = isAnswerKey ? "نموذج الإجابة" : "الأسئلة";
 
@@ -729,9 +725,7 @@ function generateLoghatiG6M1PDF(isAnswerKey: boolean) {
 </body>
 </html>`;
 
-  printWindow.document.open();
-  printWindow.document.write(html);
-  printWindow.document.close();
+  void downloadHtmlAsPdf(html);
 }
 
 /* =========================================

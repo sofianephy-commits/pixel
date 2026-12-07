@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import React, { useState } from "react";
 import { ExamHeader } from "../components/ExamHeader";
 import { AudioPlayer } from "../components/AudioPlayer";
+import { downloadHtmlAsPdf } from "../lib/pdfDownload";
 
 export const Route = createFileRoute("/social-g8-m1")({
   head: () => ({
@@ -201,11 +202,6 @@ const socG8TrueFalse = [
    ========================================================================= */
 
 function generateSocialG8M1PDF(isAnswerKey: boolean) {
-  const printWindow = window.open("", "_blank");
-  if (!printWindow) {
-    alert("يرجى السماح بالنوافذ المنبثقة لطباعة الاختبار");
-    return;
-  }
 
   const optionLetters = ["أ", "ب", "ج", "د"];
   const page1MCQs = socG8MCQs.slice(0, 6);
@@ -541,9 +537,7 @@ function generateSocialG8M1PDF(isAnswerKey: boolean) {
 </body>
 </html>`;
 
-  printWindow.document.open();
-  printWindow.document.write(html);
-  printWindow.document.close();
+  void downloadHtmlAsPdf(html);
 }
 
 /* =========================================================================

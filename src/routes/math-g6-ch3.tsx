@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import React, { useState } from "react";
 import { ExamHeader } from "../components/ExamHeader";
 import { AudioPlayer } from "../components/AudioPlayer";
+import { downloadHtmlAsPdf } from "../lib/pdfDownload";
 
 export const Route = createFileRoute("/math-g6-ch3")({
   head: () => ({
@@ -580,11 +581,6 @@ const problemQuestions: ProblemItem[] = [
    ========================================================================= */
 
 function generateMathG6Ch3PDF(isAnswerKey: boolean) {
-  const printWindow = window.open("", "_blank");
-  if (!printWindow) {
-    alert("يرجى السماح بالنوافذ المنبثقة لطباعة الاختبار");
-    return;
-  }
 
   // Dynamic header lookup: reads active edits from DOM and localStorage
   const getHeaderVal = (id: string, fallback: string) => {
@@ -1123,13 +1119,7 @@ function generateMathG6Ch3PDF(isAnswerKey: boolean) {
 </body>
 </html>`;
 
-  printWindow.document.open();
-  printWindow.document.write(htmlContent);
-  printWindow.document.close();
-  printWindow.focus();
-  setTimeout(() => {
-    printWindow.print();
-  }, 400);
+  void downloadHtmlAsPdf(htmlContent);
 }
 
 /* =========================================================================

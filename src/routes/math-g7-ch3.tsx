@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import React, { useState } from "react";
 import { ExamHeader } from "../components/ExamHeader";
+import { downloadHtmlAsPdf } from "../lib/pdfDownload";
 
 export const Route = createFileRoute("/math-g7-ch3")({
   head: () => ({
@@ -612,11 +613,6 @@ const problemQuestions = [
    ========================================================================= */
 
 function generateMathG7Ch3PDF(isAnswerKey: boolean) {
-  const printWindow = window.open("", "_blank");
-  if (!printWindow) {
-    alert("يرجى السماح بالنوافذ المنبثقة لطباعة الاختبار");
-    return;
-  }
 
   const getHeaderVal = (id: string, fallback: string) => {
     if (typeof window !== "undefined") {
@@ -1141,9 +1137,7 @@ function generateMathG7Ch3PDF(isAnswerKey: boolean) {
 </body>
 </html>`;
 
-  printWindow.document.open();
-  printWindow.document.write(html);
-  printWindow.document.close();
+  void downloadHtmlAsPdf(html);
 }
 
 /* =========================================================================

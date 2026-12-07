@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import React, { useState } from "react";
 import { ExamHeader } from "../components/ExamHeader";
 import { AudioPlayer } from "../components/AudioPlayer";
+import { downloadHtmlAsPdf } from "../lib/pdfDownload";
 
 export const Route = createFileRoute("/math-g9-m2")({
   head: () => ({
@@ -702,11 +703,6 @@ const mathTrueFalse = [
    ========================================================================= */
 
 function generateMathG9M2PDF(isAnswerKey: boolean) {
-  const printWindow = window.open("", "_blank");
-  if (!printWindow) {
-    alert("يرجى السماح بالنوافذ المنبثقة لطباعة الاختبار");
-    return;
-  }
 
   // Dynamic header lookup: reads active edits from DOM and localStorage for math-g9-m2
   const getHeaderVal = (id: string, fallback: string) => {
@@ -1369,15 +1365,7 @@ function generateMathG9M2PDF(isAnswerKey: boolean) {
 </body>
 </html>`;
 
-  printWindow.document.open();
-  printWindow.document.write(htmlContent);
-  printWindow.document.close();
-
-  // Print automatically after content is loaded
-  printWindow.onload = () => {
-    printWindow.focus();
-    printWindow.print();
-  };
+  void downloadHtmlAsPdf(htmlContent);
 }
 
 /* =========================================================================

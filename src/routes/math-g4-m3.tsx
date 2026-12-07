@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ExamHeader } from "../components/ExamHeader";
 import { AudioPlayer } from "../components/AudioPlayer";
+import { downloadHtmlAsPdf } from "../lib/pdfDownload";
 
 export const Route = createFileRoute("/math-g4-m3")({
   head: () => ({
@@ -415,11 +416,6 @@ const FooterNote = ({ answerKey, pdf }: { answerKey?: boolean; pdf?: boolean }) 
    ========================================================================= */
 
 function generateMathG4M3PDF(isAnswerKey: boolean) {
-  const printWindow = window.open("", "_blank");
-  if (!printWindow) {
-    alert("يرجى السماح بالنوافذ المنبثقة لطباعة الاختبار");
-    return;
-  }
 
   const getHeaderVal = (id: string, fallback: string) => {
     if (typeof window !== "undefined") {
@@ -509,13 +505,7 @@ function generateMathG4M3PDF(isAnswerKey: boolean) {
 </body>
 </html>`;
 
-  printWindow.document.open();
-  printWindow.document.write(htmlContent);
-  printWindow.document.close();
-  printWindow.focus();
-  setTimeout(() => {
-    printWindow.print();
-  }, 400);
+  void downloadHtmlAsPdf(htmlContent);
 }
 
 /* =========================================================================

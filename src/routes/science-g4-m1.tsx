@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import React, { useState } from "react";
 import { ExamHeader } from "../components/ExamHeader";
 import { AudioPlayer } from "../components/AudioPlayer";
+import { downloadHtmlAsPdf } from "../lib/pdfDownload";
 
 export const Route = createFileRoute("/science-g4-m1")({
   head: () => ({
@@ -176,11 +177,6 @@ const sciG4Blanks = [
    ========================================================================= */
 
 function generateScienceG4M1PDF(isAnswerKey: boolean) {
-  const printWindow = window.open("", "_blank");
-  if (!printWindow) {
-    alert("يرجى السماح بالنوافذ المنبثقة لطباعة الاختبار.");
-    return;
-  }
 
   const titleSuffix = isAnswerKey ? "نموذج الإجابة" : "الأسئلة";
 
@@ -614,9 +610,7 @@ function generateScienceG4M1PDF(isAnswerKey: boolean) {
 </body>
 </html>`;
 
-  printWindow.document.open();
-  printWindow.document.write(html);
-  printWindow.document.close();
+  void downloadHtmlAsPdf(html);
 }
 
 /* =========================================================================

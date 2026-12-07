@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import React, { useState } from "react";
 import { ExamHeader } from "../components/ExamHeader";
 import { AudioPlayer } from "../components/AudioPlayer";
+import { downloadHtmlAsPdf } from "../lib/pdfDownload";
 
 export const Route = createFileRoute("/loghati-g7-m2")({
   head: () => ({
@@ -163,11 +164,6 @@ const spellingTF = {
    ========================================================================= */
 
 function generateLoghatiG7M2PDF(isAnswerKey: boolean) {
-  const printWindow = window.open("", "_blank");
-  if (!printWindow) {
-    alert("يرجى السماح بالنوافذ المنبثقة لطباعة الاختبار");
-    return;
-  }
 
   // Dynamic header lookup: reads active edits from DOM and localStorage for loghati-g7-m2
   const getHeaderVal = (id: string, fallback: string) => {
@@ -799,14 +795,7 @@ function generateLoghatiG7M2PDF(isAnswerKey: boolean) {
 </body>
 </html>`;
 
-  printWindow.document.open();
-  printWindow.document.write(htmlContent);
-  printWindow.document.close();
-
-  setTimeout(() => {
-    printWindow.focus();
-    printWindow.print();
-  }, 350);
+  void downloadHtmlAsPdf(htmlContent);
 }
 
 /* =========================================================================
